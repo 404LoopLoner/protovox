@@ -48,7 +48,7 @@
   }
   const table = (t) => db.from("pv_" + t),
     read = (t) => data(table(t).select("*")),
-    image = (p) => "assets/studio/kit-" + (all.indexOf(p) + 1) + ".webp",
+    image = (p) => "kit-" + (all.indexOf(p) + 1) + ".webp",
     price = (p) =>
       products[p.slug]?.price ?? Number(p.price.replace(/\D/g, "")),
     digital = (p) => [1, 4, 6, 8].includes(all.indexOf(p));
@@ -439,7 +439,7 @@
       '<div class="tiles">' +
       join(items, ([img, title, body, href, label]) =>
         tile(
-          `<img src="assets/studio/${img}.webp" alt=""><h3>${title}</h3><p>${body}</p><div class="row"><a href="${href}">${label} ↗</a></div>`,
+          `<img src="${img}.webp" alt=""><h3>${title}</h3><p>${body}</p><div class="row"><a href="${href}">${label} ↗</a></div>`,
         ),
       ) +
       "</div>";

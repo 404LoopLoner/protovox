@@ -22,7 +22,7 @@
   <button data-view="research"><span>⌘</span> R&D Enquiries <b id="navResearchCount">0</b></button>
   <button data-view="intelligence"><span>◉</span> Intelligence</button>
   <button data-view="all"><span>▤</span> All Requests <b id="navAllCount">0</b></button>
- </nav><div class="side-bottom"><div class="secure-label"><i></i> ENCRYPTED SESSION / AUTHENTICATED</div><button id="logoutBtn" class="logout-btn">↪ Terminate session</button></div></aside>
+ </nav><div class="side-bottom"><div class="secure-label"><i></i> ENCRYPTED SESSION / AUTHENTICATED</div><a href="portal.html#manage" style="color:#72dfff">Orders & inventory ↗</a><button id="logoutBtn" class="logout-btn">↪ Terminate session</button></div></aside>
  <main class="console-main"><header class="topbar"><div><div class="eyebrow" id="pageEyebrow">COMMAND CENTRE / OVERVIEW</div><h1 id="pageTitle">Operations overview</h1></div><div class="top-actions"><span class="live-pill"><i></i> DATABASE LINK ACTIVE</span><div class="user-chip"><span class="avatar">PV</span><span id="signedInEmail">Founder</span></div></div></header>
  <div class="notice" id="connectionNotice" hidden></div>
  <section class="overview-view" id="overviewView">
@@ -43,5 +43,5 @@
  <footer class="console-footer"><span>PROTO VOX / COMMAND & OPERATIONS</span><span>PRIVATE FOUNDER WORKSPACE · SESSION MONITORED</span></footer></main>
  <div class="detail-backdrop" id="detailBackdrop"></div><aside class="detail-drawer" id="detailDrawer" aria-label="Request details"><div class="drawer-head"><div><div class="eyebrow">REQUEST RECORD / DETAIL VIEW</div><h2 id="detailTitle">Request details</h2></div><button id="closeDrawer" class="icon-btn" aria-label="Close details">×</button></div><div id="detailContent" class="detail-content"></div><div class="drawer-actions"><label>Status<select id="detailStatus"><option value="new">New</option><option value="reviewing">Reviewing</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="declined">Declined</option></select></label><button class="primary-btn" id="saveStatusBtn">Save status</button><a class="outline-btn" id="replyLink" href="#">Reply by email ↗</a></div></aside>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="founder-console.js"></script>
+<script src="supabase.js"></script><script src="supabase-config.js"></script><script src="founder-console.js"></script>
 </body></html>

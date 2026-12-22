@@ -5,6 +5,7 @@
   let client = null;
   if (configured && window.supabase?.createClient) {
     client = window.supabase.createClient(cfg.url, cfg.anonKey);
+    window.pvClient=client;
   }
   window.protoSaveRequest = async (requestType, payload) => {
     if (!client) return { ok: false, reason: "not_configured" };

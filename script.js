@@ -15,7 +15,7 @@ const art=$('#projectArt');
 function showProject(index,resetTimer=true){
  activeProject=(index+projects.length)%projects.length;const p=projects[activeProject];
  const photo=art.querySelector('.concept-pic');
- photo.src='assets/studio/'+['monitor','signal','gesture','tracker'][activeProject]+'.webp';
+ photo.src=''+['monitor','signal','gesture','tracker'][activeProject]+'.webp';
  photo.alt=p.plain+' concept illustration';
  $('#projectTitle').innerHTML=p.title;$('#projectDescription').textContent=p.description;$('#projectTags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
  $('#projectController').textContent=p.controller;$('#projectSensors').textContent=p.sensors;$('#projectConnectivity').textContent=p.connectivity;$('#projectLevel').textContent=p.level;

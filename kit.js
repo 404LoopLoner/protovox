@@ -10,7 +10,7 @@ document.title=p.kit+' | ProtoVox';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.scrollTo({top:0,behavior:'instant'});
 const image=document.createElement('img');
-image.alt=p.kit+' concept'; image.src='assets/studio/kit-'+(projects.indexOf(p)+1)+'.webp';image.className='kit-photo';
+image.alt=p.kit+' concept'; image.src='kit-'+(projects.indexOf(p)+1)+'.webp';image.className='kit-photo';
 const note=document.createElement('small');note.textContent='Concept image · See listed contents for included items.';note.className='photo-note';
 const gallery=document.createElement('div');gallery.className='kit-gallery';gallery.append(image,note);$('#project-kit').prepend(gallery);
 $('#kitTitle').setAttribute('role','heading');$('#kitTitle').setAttribute('aria-level','1');
@@ -39,8 +39,9 @@ $('#purchaseTitle').textContent=p.kit
 $('#deliveryNote').textContent=digital?'Digital delivery. Availability and final price are confirmed before payment.':'Shipping is extra if applicable. Availability and final price are confirmed before payment.'
 $('#askKit').onclick=()=>location.href='project-detail.html?id='+encodeURIComponent(id)
 const form=$('#kitOrderForm'),qty=$('#qty'),review=$('#review'),status=$('#orderStatus'),email=$('#emailOrder'),buy=$('#buyKit'),place=$('#placeOrder')
-const unit=Number(p.price.replace(/\D/g,'')),money=v=>'₹'+v.toLocaleString('en-IN')
+let unit=Number(p.price.replace(/\D/g,'')),money=v=>'₹'+v.toLocaleString('en-IN')
 let payload,busy=false,complete=false
+if(window.pvClient && location.protocol!=="file:") window.pvClient.from("pv_products").select("price,stock").eq("slug",id).maybeSingle().then(({data})=>{if(data){unit=data.price;p.price=money(unit);$("#kitPrice").textContent=p.price;$("#priceNote").textContent=(data.stock?"Available":"Out of stock")+" · "+p.level;update()}})
 for(const k of ['city','pin']){
  const field=form.elements[k];field.required=!digital;field.disabled=digital;field.parentElement.hidden=digital
 }
@@ -51,9 +52,9 @@ function edit(){
 function update(){
  edit()
  const valid=qty.checkValidity()
- $('#subtotal').textContent=valid?money(unit*qty.valueAsNumber):'Choose 1–50'
+ $('#subtotal').textContent=valid?money(unit*qty.valueAsNumber):'Choose 1–10'
  $('#minus').disabled=+qty.value<=1
- $('#plus').disabled=+qty.value>=50
+ $('#plus').disabled=+qty.value>=10
 }
 qty.oninput=update
 $('#minus').onclick=()=>{qty.stepDown();update()}
@@ -90,7 +91,7 @@ place.onclick=async()=>{
  status.textContent='Order submitted for '+payload.quantity+' × '+p.kit+'. ProtoVox will confirm the details by email. No payment has been taken.'
  }else{
  controls.forEach(el=>el.disabled=false)
- $('#plus').disabled=+qty.value>=50;$('#minus').disabled=+qty.value<=1
+ $('#plus').disabled=+qty.value>=10;$('#minus').disabled=+qty.value<=1
  status.textContent='Online confirmation is unavailable. Check for any previous confirmation before sending your order by email.'
  email.href='mailto:protovox.tech@gmail.com?subject='+encodeURIComponent('ProtoVox order — '+p.kit)+'&body='+encodeURIComponent($('#summary').textContent)
  email.hidden=false
