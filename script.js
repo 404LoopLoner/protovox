@@ -14,10 +14,13 @@ let activeProject=0, slideTimer;
 const art=$('#projectArt');
 function showProject(index,resetTimer=true){
  activeProject=(index+projects.length)%projects.length;const p=projects[activeProject];
+ const photo=art.querySelector('.concept-pic');
+ photo.src='assets/studio/'+['monitor','signal','gesture','tracker'][activeProject]+'.webp';
+ photo.alt=p.plain+' concept illustration';
  $('#projectTitle').innerHTML=p.title;$('#projectDescription').textContent=p.description;$('#projectTags').innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
  $('#projectController').textContent=p.controller;$('#projectSensors').textContent=p.sensors;$('#projectConnectivity').textContent=p.connectivity;$('#projectLevel').textContent=p.level;
  $$('.holo-scene',art).forEach(scene=>scene.classList.toggle('active',scene.dataset.scene===p.kind));$('#artProjectCode').textContent=String(activeProject+1).padStart(3,'0');$('#slideCount').innerHTML=`${String(activeProject+1).padStart(2,'0')} <i>/</i> ${String(projects.length).padStart(2,'0')}`;
- $('#sliderProgress').style.width=`${(activeProject+1)/projects.length*100}%`;art.className=`project-art art-${p.kind}`;
+ $('.project-top .mono').textContent=$('#slideCount').textContent;$('#sliderProgress').style.width=`${(activeProject+1)/projects.length*100}%`;art.className=`project-art art-${p.kind}`;
  if(resetTimer){clearInterval(slideTimer);slideTimer=setInterval(()=>showProject(activeProject+1,false),6500)}
 }
 $('#prevProject').addEventListener('click',()=>showProject(activeProject-1));
@@ -38,7 +41,7 @@ function setJourney(index){
  const c=journeyContent[index];$('.detail-index').innerHTML=`STAGE ${String(index+1).padStart(2,'0')} <span>✳</span>`;
  $('.journey-illustration').innerHTML=`<div class="idea-paper"><span>${['YOUR IDEA','BUILD PLAN','COMPONENTS','DEBUG LOG','SHOWCASE'][index]}</span><i></i><i></i><i></i><div class="paper-spark">${['✳','⌘','◈','⌁','↗'][index]}</div></div><div class="journey-orbit"></div>`;
  $('.journey-detail h3').textContent=c.title;$('.journey-detail>p').textContent=c.body;const link=$('.journey-detail .inline-link');link.innerHTML=`${c.label} <span>↗</span>`;
- link.onclick=()=>{if(index===0)openModal('ideaModal');else if(index===1||index===3)openModal('helpModal');else if(index===2)document.querySelector('#kits').scrollIntoView({behavior:'smooth'});else document.querySelector('#internships').scrollIntoView({behavior:'smooth'})}
+ link.onclick=()=>{if(index===0)openModal('ideaModal');else if(index===1||index===3)openModal('helpModal');else if(index===2)location.href='projects.html';else document.querySelector('#internships').scrollIntoView({behavior:'smooth'})}
 }
 $$('.journey-step').forEach(step=>step.addEventListener('click',()=>setJourney(Number(step.dataset.step))));
 setJourney(0);
@@ -46,7 +49,7 @@ setJourney(0);
 const helpModal=$('#helpModal'),ideaModal=$('#ideaModal'),infoModal=$('#infoModal'),internshipModal=$('#internshipModal');
 const rdInquiryModal=$('#rdInquiryModal');
 const allModals=[helpModal,ideaModal,infoModal,internshipModal,$('#workshopModal'),rdInquiryModal,$('#internshipEmailDraft'),$('#robotThanksModal')].filter(Boolean);
-function openModal(id){const d=$('#'+id);if(d&&!d.open){d.showModal();document.body.classList.add('modal-open')}}
+function openModal(id){const d=$('#'+id);if(d&&!d.open){document.body.classList.add('modal-open');d.showModal();d.scrollTop=0}}
 function closeModal(d){if(d?.open)d.close();if(!allModals.some(m=>m.open))document.body.classList.remove('modal-open')}
 $$('[data-open-help]').forEach(b=>b.addEventListener('click',()=>openModal('helpModal')));
 // Cross-page enquiry links open the requested dialog immediately, rather than
@@ -67,7 +70,7 @@ $$('[data-open-workshop]').forEach(b=>b.addEventListener('click',()=>openModal('
 $$('[data-open-idea]').forEach(b=>b.addEventListener('click',()=>openModal('ideaModal')));
 $$('[data-scroll-start]').forEach(b=>b.addEventListener('click',()=>openModal('ideaModal')));
 $$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{const d=b.closest('dialog');closeModal(d)}));
-allModals.forEach(d=>{d.addEventListener('close',()=>{if(!allModals.some(m=>m.open))document.body.classList.remove('modal-open')});d.addEventListener('click',e=>{if(e.target===d)closeModal(d)})});
+allModals.forEach(d=>{d.addEventListener('close',()=>{if(requestedDialog&&dialogRoutes[requestedDialog]===d.id){try{history.replaceState(null,'',location.pathname+location.hash)}catch{}}if(!allModals.some(m=>m.open))document.body.classList.remove('modal-open')});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal(d)}})});
 function showInfo(eyebrow,title,description,rows=[]){$('#infoEyebrow').textContent=eyebrow;$('#infoTitle').textContent=title;$('#infoText').textContent=description;$('#infoContent').innerHTML=rows.length?`<div class="detail-list">${rows.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`:'';openModal('infoModal')}
 function openEmailDraft(subject,body,kind='general'){
  const draft=$('#internshipEmailDraft');
@@ -136,13 +139,28 @@ $('#helpForm').addEventListener('submit',e=>{
  const body=makeEmailBody([['Name',fd.get('name')],['Reply email',fd.get('email')],['Help category',fd.get('category')],['Issue details',fd.get('details')]]);
  submitProtoVoxRequest('help',Object.fromEntries(fd.entries()),subject,body,'help',e.currentTarget);
 });
-$('#ideaForm').addEventListener('submit',e=>{
- e.preventDefault();const fd=new FormData(e.currentTarget);
- const subject='New ProtoVox project idea — '+fd.get('ideaName');
- const body=makeEmailBody([['Project / idea',fd.get('ideaName')],['Technology area',fd.get('technology')],['Problem to solve',fd.get('problem')],['Request','Please help map the components, build plan and whether a project kit is suitable.']]);
- submitProtoVoxRequest('idea',Object.fromEntries(fd.entries()),subject,body,'idea',e.currentTarget);
+const ideaForm=$('#ideaForm');
+ideaForm.addEventListener('input',e=>e.target.setCustomValidity(''));
+ideaForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=ideaForm.querySelector('[type=submit]');
+ if(button.disabled)return;
+ const payload=Object.fromEntries(new FormData(ideaForm));
+ for(const key of ['ideaName','problem']){
+  payload[key]=payload[key].trim();
+  if(payload[key].length<(key==='problem'?10:1)){
+   ideaForm.elements[key].setCustomValidity(key==='problem'?'Please add a little more detail.':'Enter your project name.');
+   ideaForm.reportValidity();return;
+  }
+ }
+ const subject='ProtoVox project idea — '+payload.ideaName;
+ const body=makeEmailBody([['Project',payload.ideaName],['Technology',payload.technology],['Current stage',payload.stage],['Goal',payload.problem],['Help needed',payload.support],['Reply email',payload.email]]);
+ button.disabled=true;button.textContent='Submitting…';
+ try{await submitProtoVoxRequest('idea',payload,subject,body,'idea',ideaForm)}
+ catch{openEmailDraft(subject,body,'idea')}
+ finally{button.disabled=false;button.textContent='Submit idea →'}
 });
-[helpModal,ideaModal].forEach(d=>d.addEventListener('close',()=>{const f=$('form[id]',d);if(f){f.hidden=false;f.reset()}$('.modal-heading',d).hidden=false;$('.modal-success',d).hidden=true}));
+[helpModal].forEach(d=>d.addEventListener('close',()=>{const f=$('form[id]',d);if(f){f.hidden=false;f.reset()}$('.modal-heading',d).hidden=false;$('.modal-success',d).hidden=true}));
 
 $$('[data-track]').forEach(b=>b.addEventListener('click',()=>showInfo('OPPORTUNITY TRACK',b.dataset.track,'This is an exploratory pathway, not a live vacancy. Email ProtoVox to ask about suggested resources, eligibility, skills to build and possible next steps.',[['Status','Demo pathway'],['Suggested next step','Build one relevant project'],['Applications','Not connected']])));
 $$('[data-tech]').forEach(b=>b.addEventListener('click',()=>{ $$('.tech-node').forEach(n=>n.classList.toggle('active',n===b));showInfo('TECHNOLOGY UNIVERSE',b.dataset.tech,({'IoT':'Connect sensors, devices and dashboards. Explore telemetry, MQTT, Wi-Fi and low-power design.','AI / ML':'Work with datasets, feature extraction, model evaluation and practical AI interfaces.','Hardware':'Explore circuit design, microcontrollers, PCB workflows, power and debugging.','Robotics':'Combine sensors, control logic, actuators and mechanical systems into interactive builds.'})[b.dataset.tech],[['Explore','Related projects'],['Build path','Learn → prototype → test']])}));
@@ -155,8 +173,6 @@ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entr
 $$('.reveal').forEach(el=>observer.observe(el));
 const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;const target=Number(el.dataset.count);let n=0;const tick=()=>{n=Math.min(target,n+1);el.textContent=n;if(n<target)setTimeout(tick,120)};tick();countObserver.unobserve(el)}}),{threshold:.6});
 $$('[data-count]').forEach(el=>countObserver.observe(el));
-const scene=$('#orbitalScene');
-if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;scene.style.setProperty('--mx',x.toFixed(2));scene.style.setProperty('--my',y.toFixed(2));$('.core-node').style.translate=`${x*8}px ${y*7}px`});scene.addEventListener('pointerleave',()=>{$('.core-node').style.translate='0 0'})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('modal-open')});
 
 
@@ -211,19 +227,7 @@ $('#copyInternshipDraft').addEventListener('click',async()=>{
 });
 $('#confirmInternshipSent').addEventListener('click',()=>{
  closeModal(internshipDraft);
- const buddy=$('#protoBuddy');
- if(buddy){
-   const panel=$('#buddyAssistant');
-   if(panel){
-     const title=$('h3',panel), message=$('p',panel), top=$('.assistant-top > span',panel);
-     if(top)top.innerHTML='<i></i> VOX / THANK YOU';
-     if(title)title.textContent='Thanks for reaching out! ✨';
-     if(message)message.textContent='Thanks, builder! If you pressed Send in Gmail or your email service, your message is on its way. We appreciate you reaching out to ProtoVox.';
-     buddy.classList.add('buddy-thanks');
-     setTimeout(()=>{panel.hidden=false;buddy.setAttribute('aria-expanded','true')},80);
-   }
- }
- notify('Vox says: Thanks for reaching out, builder!');
+ notify('Thanks for reaching out to ProtoVox!');
 });
 const creatorStorageKey='protovox_creator_project_drafts_v1';
 let creatorDrafts=[];

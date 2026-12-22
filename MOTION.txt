@@ -1,0 +1,6 @@
+Open index.html after extracting the entire archive. Drag the rover to rotate it or tilt the sensor head. Tap to switch headlights. Use the arrow keys and Space for keyboard control. Reduced motion starts the rover paused.
+
+The runtime is bundled locally in motion.js. No build is needed. For developers, motion-source.js uses three 0.180.0. Rebuild with esbuild motion-source.js --bundle --minify --outfile=motion.js after installing three and esbuild. See THREE-LICENSE.txt. A static rover concept appears when WebGL is unavailable.
+
+All new project photos are generated concept illustrations.
+The Innovation Lab uses a separate self-assembling sensor module. It ignores pointer position, stops outside the viewport and starts paused with reduced motion. Build assembly-source.js with the same esbuild command as the rover, using assembly.js as the destination.

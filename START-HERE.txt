@@ -1,0 +1,8 @@
+PROTOVOX | Desktop edition
+Extract the full ZIP to a new folder, then double-click index.html.
+Keep assets, catalog.js, app.js and style.css beside index.html.
+Use the same files at the root of a static hosting deployment.
+
+The project catalogue and navigation work locally. Saves use browser storage where allowed. Moving the folder or switching browsers may reset them. The planner prepares a message for review. Send it in WhatsApp or your email client. No order, application or payment is processed automatically.
+
+This static edition is separate from the Next.js portal. It has no accounts, admin console or server storage. The photos are concept illustrations. Check prices, availability and programme terms before publishing.
