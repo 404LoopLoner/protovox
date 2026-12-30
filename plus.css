@@ -1,7 +1,7 @@
 @view-transition {
   navigation: auto;
 }
-.pvbar { display: none !important; }
+.pvbar,
 .pvtools {
   display: flex;
   align-items: center;
