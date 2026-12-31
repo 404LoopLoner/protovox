@@ -1,0 +1,28 @@
+.kit-page [hidden]{display:none!important}
+.kit-page .kit-price{margin:16px 0 3px;font-size:34px}
+#kitFacts{margin-top:24px}
+#kitFacts>div{display:grid;grid-template-columns:34% 1fr;gap:14px;border-top:1px solid #202d40;padding:13px 0;font-size:14px;line-height:1.6}
+#kitFacts span{color:#afc3da}
+.kit-page #project-kit h3,.buy-area h3{font-size:18px;margin:18px 0 12px;letter-spacing:-.02em}
+.buy-area{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;margin:60px 0 30px;border-top:1px solid #1a2c41;padding-top:50px}
+.kit-page .buy-area h2,#checkoutPanel h2{font-size:clamp(26px,2.5vw,38px);letter-spacing:-.04em;line-height:1.16;margin:14px 0 22px}
+.buy-area p,#checkoutPanel p{font-size:15px;line-height:1.65;margin:9px 0 21px}
+.basket{padding:clamp(19px,2.5vw,36px);background:linear-gradient(140deg,#101e35,#070b11 85%);border-radius:20px;border:1px solid #244776}
+.basket-row,.stepper{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.basket-row{border-top:1px solid #25354b;padding:18px 0;font-size:16px}
+.stepper{border:1px solid #324867;background:#050b15;border-radius:10px;gap:0}
+.stepper button{background:none;border:0;width:42px;height:44px;font-size:22px}
+.stepper button:hover{color:#79cbff}
+.kit-page button:disabled{opacity:.5;cursor:default}
+.stepper #qty{appearance:textfield;width:52px;text-align:center;padding:6px;border:0!important;background:transparent!important;margin:0;font-size:16px}
+#qty::-webkit-inner-spin-button,#qty::-webkit-outer-spin-button{appearance:none}
+#subtotal{font-size:24px;color:#87c6ff}
+#buyKit{width:100%;min-height:55px}
+.buy-info a,#emailOrder{color:#82bdff;font-size:15px}
+.shop-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.shop-form input{display:block;width:100%;padding:13px;border:1px solid #25384e;border-radius:9px;margin-top:6px;font-size:16px}
+.shop-form button{grid-column:1/-1;min-height:50px}
+#orderStatus{color:#a5ccff;margin:16px 0}
+#summary{white-space:pre-line;overflow-wrap:anywhere}
+#checkoutPanel{padding:clamp(18px,3vw,38px)}
+@media(max-width:860px){.buy-area,.shop-form{grid-template-columns:1fr;gap:22px}.buy-area{margin:30px 0;padding-top:28px}#kitFacts>div{grid-template-columns:1fr;gap:5px}.basket-row{font-size:14px}.stepper button{width:35px}}
