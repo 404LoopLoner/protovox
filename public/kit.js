@@ -41,7 +41,7 @@ $('#askKit').onclick=()=>location.href='project-detail.html?id='+encodeURICompon
 const form=$('#kitOrderForm'),qty=$('#qty'),review=$('#review'),status=$('#orderStatus'),email=$('#emailOrder'),buy=$('#buyKit'),place=$('#placeOrder')
 const unit=Number(p.price.replace(/\D/g,'')),money=v=>'₹'+v.toLocaleString('en-IN')
 let payload,busy=false,complete=false
-for(const k of ['city','pin']){
+for(const k of ['city','address','pin']){
  const field=form.elements[k];field.required=!digital;field.disabled=digital;field.parentElement.hidden=digital
 }
 function edit(){
@@ -71,10 +71,10 @@ form.onsubmit=e=>{
  if(!qty.reportValidity())return
  const fields=Object.fromEntries(new FormData(form))
  for(const k of Object.keys(fields))fields[k]=fields[k].trim()
- for(const k of digital?['name']:['name','city']){
+ for(const k of digital?['name']:['name','city','address','pin']){
  if(!fields[k]){const el=form.elements[k];el.setCustomValidity('Please fill in this field.');el.reportValidity();el.oninput=()=>el.setCustomValidity('');return}}
  payload={...fields,project:p.title,kit:p.kit,quantity:+qty.value,indicativePrice:p.price,subtotal:money(unit*qty.valueAsNumber),format}
- $('#summary').textContent=[p.kit+' × '+payload.quantity+' · '+payload.subtotal+' estimated',fields.name,fields.email,fields.phone,digital?'Digital delivery':fields.city+' · '+fields.pin,fields.notes].filter(Boolean).join('\n')
+ $('#summary').textContent=[p.kit+' × '+payload.quantity+' · '+payload.subtotal+' estimated',fields.name,fields.email,fields.phone,digital?'Digital delivery':[fields.address,fields.city,fields.pin].filter(Boolean).join(', '),fields.notes].filter(Boolean).join('\n')
  form.hidden=true;review.hidden=false;reveal(panel)
 }
 place.onclick=async()=>{

@@ -26,3 +26,30 @@
 #summary{white-space:pre-line;overflow-wrap:anywhere}
 #checkoutPanel{padding:clamp(18px,3vw,38px)}
 @media(max-width:860px){.buy-area,.shop-form{grid-template-columns:1fr;gap:22px}.buy-area{margin:30px 0;padding-top:28px}#kitFacts>div{grid-template-columns:1fr;gap:5px}.basket-row{font-size:14px}.stepper button{width:35px}}
+
+
+/* Refined ProtoVox checkout */
+#checkoutPanel{background:radial-gradient(ellipse at 92% 0,rgba(27,102,226,.11),transparent 42%),linear-gradient(145deg,#0b1019,#080b11 72%);border:1px solid #263448;border-radius:20px;box-shadow:0 22px 70px rgba(0,0,0,.24)}
+#checkoutPanel .checkout-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:28px}
+#checkoutPanel .checkout-heading h2{margin:12px 0 10px;font-size:clamp(28px,3vw,40px);letter-spacing:-.045em}
+#checkoutPanel .checkout-intro{max-width:680px;margin:0;color:#9eacc0;font-size:15px;line-height:1.7}
+#checkoutPanel .checkout-step{flex:0 0 auto;padding:10px 13px;border:1px solid #26374d;border-radius:10px;color:#6eb9ff;font:11px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+#checkoutPanel .checkout-step b{display:block;margin-top:3px;color:#d8e6f7;font-size:10px}
+#checkoutPanel .shop-form{gap:20px 22px}
+#checkoutPanel .shop-form label{display:block;color:#d8e2f0;font-size:14px;font-weight:600;line-height:1.5}
+#checkoutPanel .shop-form input,#checkoutPanel .shop-form textarea{box-sizing:border-box;width:100%;min-height:52px;margin-top:8px;padding:14px 15px;border:1px solid #2b3749;border-radius:11px;background:#080d15;color:#edf4ff;font-family:inherit;font-size:15px;font-weight:400;line-height:1.5;outline:none;transition:border-color .18s,box-shadow .18s,background .18s}
+#checkoutPanel .shop-form textarea{min-height:104px;resize:vertical}
+#checkoutPanel .shop-form input::placeholder,#checkoutPanel .shop-form textarea::placeholder{color:#718096}
+#checkoutPanel .shop-form input:focus,#checkoutPanel .shop-form textarea:focus{border-color:#36bde9;background:#0a1220;box-shadow:0 0 0 3px rgba(54,189,233,.12)}
+#checkoutPanel .shop-form input:focus-visible,#checkoutPanel .shop-form textarea:focus-visible{outline:none}
+#checkoutPanel .required-mark,#checkoutPanel .optional-mark{float:right;color:#6f829c;font-size:11px;font-weight:500}
+#checkoutPanel .required-mark{color:#69baff}
+#checkoutPanel .address-field{grid-column:1/-1}
+#checkoutPanel .address-field small{display:block;margin-top:7px;color:#7f91a8;font-size:12px;font-weight:400}
+#checkoutPanel .notes-field{grid-column:1/-1}
+#checkoutPanel .checkout-assurance{grid-column:1/-1;display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border:1px solid rgba(57,173,211,.18);border-radius:11px;background:rgba(16,52,69,.2)}
+#checkoutPanel .checkout-assurance>span{display:grid;place-items:center;flex:0 0 21px;height:21px;border-radius:50%;background:rgba(54,189,233,.14);color:#55d2ee;font-weight:800}
+#checkoutPanel .checkout-assurance p{margin:0;color:#9eb2c8;font-size:12px;line-height:1.6}
+#checkoutPanel .checkout-submit{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:9px;min-height:56px;border-radius:11px;font-size:15px;font-weight:700;box-shadow:0 10px 26px rgba(19,86,220,.2)}
+#checkoutPanel .checkout-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:860px){#checkoutPanel .checkout-heading{display:block}#checkoutPanel .checkout-step{display:inline-block;margin-top:16px}#checkoutPanel .address-field,#checkoutPanel .notes-field{grid-column:auto}}
