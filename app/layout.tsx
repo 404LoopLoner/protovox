@@ -1,6 +1,5 @@
 import "./style.css";
 import "@fontsource-variable/space-grotesk";
-import Script from "next/script";
 import { names, base } from "./routes";
 export const metadata = {
   metadataBase: new URL(base),
@@ -23,7 +22,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <Script src="/pv-cursor.js" strategy="afterInteractive" />
         <header>
           <nav className="wrap">
             <Logo />

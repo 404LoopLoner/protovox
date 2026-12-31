@@ -1,0 +1,12 @@
+/* Subtle rover-only feedback. The system mouse pointer remains unchanged. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #armStage { --pv-scan-x: 50%; --pv-scan-y: 50%; position: relative; }
+  #armStage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 2;
+    background: radial-gradient(circle at var(--pv-scan-x) var(--pv-scan-y), rgba(59,226,255,.14), rgba(59,226,255,.035) 13%, transparent 35%);
+    transition: opacity .22s ease; }
+  #armStage.pv-rover-tracking::after { opacity: 1; }
+  #armStage.pv-rover-ping::before { content: ""; position: absolute; z-index: 3; left: var(--pv-scan-x); top: var(--pv-scan-y); width: 22px; height: 22px;
+    border: 1px solid rgba(112,245,255,.85); border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none;
+    animation: pv-rover-ping .55s ease-out forwards; box-shadow: 0 0 18px rgba(65,220,255,.5); }
+}
+@keyframes pv-rover-ping { from { opacity: 1; scale: .5; } to { opacity: 0; scale: 3.2; } }
