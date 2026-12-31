@@ -4,6 +4,9 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function proxy(request: NextRequest) {
   // Keep the original ProtoVox static homepage at the domain root.
   // The rewrite is internal, so visitors remain on https://protovox.tech/.
+  if (request.nextUrl.pathname === "/index.html") {
+    return NextResponse.redirect(new URL("/", request.url), 308);
+  }
   if (request.nextUrl.pathname === "/") {
     return NextResponse.rewrite(new URL("/index.html", request.url));
   }
@@ -30,4 +33,4 @@ export async function proxy(request: NextRequest) {
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
-export const config = { matcher: ["/", "/portal", "/admin"] };
+export const config = { matcher: ["/", "/index.html", "/portal", "/admin"] };
