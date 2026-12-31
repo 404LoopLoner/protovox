@@ -1,3 +1,4 @@
+@import url("/pv-cursor.css");
 @import "tailwindcss";
 :root {
   color-scheme: dark;
@@ -758,3 +759,4 @@ details {
     animation: none;
   }
 }
+
