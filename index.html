@@ -17,10 +17,7 @@ body footer.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-c
 body footer.site-footer p{max-width:265px;margin:0 auto 0 0;text-align:left;color:#abb9cc}
 body footer.site-footer .footer-copy{width:auto;text-align:right}
 @media(max-width:760px){body footer.site-footer p{flex:1 1 145px}body footer.site-footer .footer-socials{width:100%;justify-content:flex-start}body footer.site-footer .footer-copy{text-align:left}}
-</style>
-<link rel="stylesheet" href="/pv-rover-interaction.css">
-<script src="/pv-rover-interaction.js" defer></script>
-</head>
+</style></head>
 <body>
 <div aria-hidden="true" class="noise"></div>
 <header class="site-header" id="top">
@@ -42,8 +39,7 @@ body footer.site-footer .footer-copy{width:auto;text-align:right}
 <div class="arm-console reveal">
 <div class="arm-head"><button id="coreNode">PV / ROVER 01</button><span id="armState">READY</span></div>
 <div tabindex="0" role="group" aria-label="Interactive rover. Drag to rotate or use the arrow keys. Space toggles headlights." id="armStage"><canvas id="robot"></canvas></div>
-<div class="arm-controls"><span>Drag to orbit · Tap rover for headlights · Arrow keys to steer</span><button id="armReset">Reset</button><button id="armPause">Pause</button></div>
-</div>
+<div class="arm-controls"><span>Drag to rotate · Tap for lights</span><button id="armReset">Reset</button><button id="armPause">Pause</button></div></div>
 <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span class="mono">A PLATFORM FOR THE CURIOUS →</span></div>
 </section>
 <section aria-label="Technology areas" class="ticker"><div class="ticker-track"><span>EMBEDDED SYSTEMS <b>✳</b></span><span>INTERNET OF THINGS <b>✳</b></span><span>ARTIFICIAL INTELLIGENCE <b>✳</b></span><span>ROBOTICS <b>✳</b></span><span>PCB DESIGN <b>✳</b></span><span>COMPUTER VISION <b>✳</b></span><span>EMBEDDED SYSTEMS <b>✳</b></span><span>INTERNET OF THINGS <b>✳</b></span><span>ARTIFICIAL INTELLIGENCE <b>✳</b></span><span>ROBOTICS <b>✳</b></span></div></section>
@@ -56,7 +52,7 @@ body footer.site-footer .footer-copy{width:auto;text-align:right}
 <div class="section-heading reveal"><div><div class="eyebrow">02 — ADVANCED PROTOVOX</div><h2>Beyond learning.<br/><span class="gradient-text">Into engineering.</span></h2></div><p>Designed for learners beyond Class 12: diploma and degree students, engineering teams, technical clubs and institutions. Build advanced systems through project kits and workshops, then explore original R&amp;D created by the ProtoVox team.</p></div>
 <div class="advanced-pathways">
 <article class="advanced-path campaign-path reveal"><div class="advanced-path-top"><span>DIVISION / 01</span><span class="path-status">BUILD WITH US</span></div><div class="advanced-visual campaign-visual"><img class="box-shot" src="assets/studio/box.webp" alt="ProtoVox robotics box concept" loading="lazy"><div class="campaign-circuit"></div><div class="campaign-device"><i></i><b>BUILD KIT</b><small>ASSEMBLE / CODE / TEST</small></div></div><div class="advanced-path-copy"><span class="eyebrow">CAMPAIGN PROJECTS</span><h3>Own the build.<br/>Understand every part.</h3><p>Structured project campaigns designed for college students and institutions. Choose a project, get its matched RoboBuild kit, follow the build pathway and create the working prototype yourself.</p><ul><li>Project-specific hardware and software kits</li><li>Build guides, circuit plans and source code</li><li>Individual and team-based project pathways</li><li>Institutional workshops and hands-on mentoring</li></ul><a class="button button-primary" href="campaign-projects.html">Explore Advanced ProtoVox →</a></div></article>
-<article class="advanced-path flagship-path reveal"><div class="advanced-path-top"><span>DIVISION / 02</span><span class="path-status">INNOVATION LAB</span></div><div class="advanced-visual flagship-visual"><div class="flagship-rings"></div><div class="flagship-core">PV<span>LAB</span></div><i class="flagship-satellite satellite-a"></i><i class="flagship-satellite satellite-b"></i><i class="flagship-satellite satellite-c"></i></div><div class="advanced-path-copy"><span class="eyebrow">FLAGSHIP / UNIQUE PROJECTS</span><h3>Build what<br/>doesn't exist yet.</h3><p>ProtoVox's in-house R&amp;D division develops original, high-impact engineering systems for industry collaborations, exhibitions, hackathons and major technical showcases.</p><ul><li>Original multidisciplinary engineering concepts</li><li>Advanced robotics, embedded systems and AI</li><li>Prototype demonstrations and technical storytelling</li><li>Competition, festival and innovation showcases</li></ul><a class="button button-ghost" href="innovation-lab.html">Enter the Innovation Lab →</a></div></article>
+<article class="advanced-path flagship-path reveal"><div class="advanced-path-top"><span>DIVISION / 02</span><span class="path-status">INNOVATION LAB</span></div><div class="advanced-visual flagship-visual"><div class="flagship-rings"></div><div class="flagship-core">PV<span>LAB</span></div><i class="flagship-satellite satellite-a"></i><i class="flagship-satellite satellite-b"></i><i class="flagship-satellite satellite-c"></i></div><div class="advanced-path-copy"><span class="eyebrow">FLAGSHIP / UNIQUE PROJECTS</span><h3>Build what<br/>doesn't exist yet.</h3><p>ProtoVox's in-house R&amp;D division develops original, high-impact engineering systems for industry collaborations, exhibitions, hackathons and major technical showcases.</p><ul><li>Original multidisciplinary engineering concepts</li><li>Advanced robotics, embedded systems and AI</li><li>Prototype demonstrations and technical storytelling</li><li>Competition, festival and innovation showcases</li></ul><a class="button button-primary" href="innovation-lab.html">Enter the Innovation Lab →</a></div></article>
 </div>
 </section>
 <section class="section section-projects" id="projects">
@@ -121,7 +117,7 @@ body footer.site-footer .footer-copy{width:auto;text-align:right}
 <p>A rugged mobile platform concept for mapping unfamiliar indoor environments, detecting obstacles and streaming situational data to a remote operator. Designed as a research demonstrator—not a certified emergency-response device.</p>
 <div class="component-tags"><span>ROS 2 / SBC</span><span>LiDAR or ToF</span><span>IMU + encoders</span><span>Computer vision</span></div>
 <div class="rd-project-brief"><b>CORE REQUIREMENTS</b><ul><li>Mobile chassis, geared motors and encoder feedback</li><li>Single-board computer with a microcontroller for real-time motor control</li><li>Depth sensing, IMU and camera; LiDAR as an upgrade</li><li>Motor driver, protected battery system and emergency stop</li><li>ROS 2 navigation stack, mapping and operator dashboard</li></ul></div>
-<a class="rd-contact" href="ares.html">Discuss ARES →</a>
+<a class="button rd-contact" href="ares.html">Discuss ARES →</a>
 </article>
 <article class="rd-card reveal flagship-project-card">
 <div class="rd-card-top"><span class="rd-index">PV / LAB 002</span><span class="rd-status"><i></i> CONCEPT DEVELOPMENT</span></div>
@@ -130,7 +126,7 @@ body footer.site-footer .footer-copy{width:auto;text-align:right}
 <p>A modular edge-computing station that combines local environmental sensing with predictive analytics to identify changing conditions and generate useful alerts for campuses, farms or research sites.</p>
 <div class="component-tags"><span>ESP32 / SBC</span><span>Environmental sensors</span><span>Edge analytics</span><span>Solar-ready</span></div>
 <div class="rd-project-brief"><b>CORE REQUIREMENTS</b><ul><li>ESP32 sensor nodes with temperature, humidity, pressure and air-quality modules</li><li>Soil-moisture or particulate sensing selected for the deployment use case</li><li>Edge computer or cloud service for trend analysis and anomaly detection</li><li>Weather-resistant enclosure, regulated power and optional solar charging</li><li>Data dashboard, calibration workflow and alert logic</li></ul></div>
-<a class="rd-contact" href="agni.html">Discuss AGNI →</a>
+<a class="button rd-contact" href="agni.html">Discuss AGNI →</a>
 </article>
 </div>
 <div class="rd-bottom reveal"><div><span class="eyebrow">HAVE A RESEARCH QUESTION?</span><h3>Contribute to the next prototype.</h3><p>Share a technical question, collaboration proposal or capability that could strengthen either project.</p></div><button class="button button-primary button-large" data-rd-inquiry="New flagship R&amp;D collaboration">Discuss an R&amp;D collaboration →</button></div>
@@ -182,6 +178,7 @@ body footer.site-footer .footer-copy{width:auto;text-align:right}
 <label>Phone<input name="enquiryPhone" placeholder="+91 XXXX XXXXX" type="tel"/></label>
 <label>Institution<input name="enquiryInstitution" placeholder="Your school / college / company"/></label>
 <label>Message *<textarea name="enquiryMessage" placeholder="Tell us how we can help..." required="" rows="4"></textarea></label>
+<button class="button button-primary enquiry-submit" type="submit">Submit enquiry →</button>
 </div>
 <div class="workshop-form-card workshop-booking-card">
 <div class="workshop-form-kicker">INSTITUTIONAL PROGRAMME</div><h3>Book a Workshop</h3>
@@ -197,9 +194,10 @@ body footer.site-footer .footer-copy{width:auto;text-align:right}
 </div>
 <label>Workshop Type *<select name="type" required=""><option value="">Select workshop type</option><option>School Robotics Programme (K–12)</option><option>College Robotics &amp; Automation Workshop</option><option>Advanced Embedded Systems &amp; IoT</option><option>AI &amp; Machine Learning</option><option>PCB Design &amp; Electronics</option><option>3D Printing &amp; Prototyping</option><option>Custom / Interdisciplinary</option></select></label>
 <label>Additional Information<textarea name="notes" placeholder="Any specific requirements or questions?" rows="3"></textarea></label>
+<button class="button button-primary workshop-submit" type="submit">Submit workshop request →</button>
 </div>
 </div>
-<button class="button button-primary button-large workshop-submit" type="submit">Submit enquiry / workshop request →</button>
+
 </form>
 <p class="form-note workshop-footnote">No booking is confirmed automatically. Your email app opens with the request ready; ProtoVox will confirm availability and details after receiving it.</p>
 </dialog>

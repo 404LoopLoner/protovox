@@ -131,3 +131,9 @@ html body .directory-detail{font-size:13px;min-height:44px}
 body .build-visual .pv-shot{object-fit:contain;background:radial-gradient(ellipse,#071320,#000 76%)}
 body .directory-art .art-code{bottom:12px}
 .directory-art:has(.pv-shot)>:not(.pv-shot),.build-visual:has(.pv-shot)>:not(.pv-shot),.directory-art:has(.pv-shot)::after,.build-visual:has(.pv-shot)::before,.build-visual:has(.pv-shot)::after{display:none!important}
+/* Mobile navigation: keep all primary destinations in one swipeable row. */
+@media(max-width:700px){
+  html body nav.mobile-nav.open{position:relative;top:0;z-index:12;display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:22px;padding:12px 18px;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;overscroll-behavior-x:contain;scrollbar-width:none;opacity:1;transform:none;pointer-events:auto;-webkit-overflow-scrolling:touch}
+  html body nav.mobile-nav.open::-webkit-scrollbar{display:none}
+  html body nav.mobile-nav.open>a,html body nav.mobile-nav.open>button{flex:0 0 auto;white-space:nowrap;padding:8px 0;border:0;background:transparent;font-size:12px}
+}

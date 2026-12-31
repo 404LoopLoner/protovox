@@ -48,6 +48,22 @@ body footer.site-footer .footer-copy{width:auto;text-align:right}
 @keyframes plannerOrbit{to{transform:rotate(360deg)}}
 @media(max-width:850px){.planner-intro-row{align-items:flex-start;flex-direction:column;gap:12px}.planner-layout{grid-template-columns:1fr}.planner-output{min-height:440px}.planner-empty-art{margin-top:45px}}
 @media(max-width:480px){.planner-form{padding:18px}.planner-output{min-height:410px;padding:19px}.planner-output-steps{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:28px}.planner-status{font-size:8px}.planner-form-head h3{font-size:20px}}
+
+/* Compact planner form and clearer, domain-specific generated roadmap */
+.planner-form{gap:11px!important;padding:clamp(18px,2vw,24px)!important}
+.planner-form-head{padding-bottom:10px!important}
+.planner-form label{gap:5px!important}
+.planner-form label small{display:none}
+.planner-form input,.planner-form select{height:43px!important}
+.planner-form .button{min-height:46px!important;margin-top:2px}
+.planner-form-foot{font-size:10px!important}
+.generated-plan{display:grid;gap:9px}
+.generated-plan section{padding:13px 15px}
+.generated-plan ol{margin:8px 0 0;padding-left:20px;font-size:11px;line-height:1.8;color:#c0ccda}
+.planner-goal{color:#aab9ca;font-size:12px;line-height:1.7}
+.planner-result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:850px){.planner-form{gap:12px!important}.planner-form label small{display:block}}
+
 @media(prefers-reduced-motion:reduce){.planner-art-ring{animation:none}}
 </style>
 </head><body class="student-hub-page"><div class="noise" aria-hidden="true"></div><header class="site-header" id="top">

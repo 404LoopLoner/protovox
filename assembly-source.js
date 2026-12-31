@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-const canvas=document.querySelector('#labModel'),button=document.querySelector('#labPause')
+const canvas=document.querySelector('#labModel')
 function make(){
  const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
  r.setPixelRatio(Math.min(devicePixelRatio,1.6))
@@ -62,15 +62,15 @@ function make(){
 }
 let draw
 try{draw=make()}catch{
- const img=document.createElement('img');img.src='assets/studio/bench.webp';img.alt='Electronics prototyping bench';img.style.cssText='width:100%;mask-image:radial-gradient(ellipse,black 38%,transparent 73%)';canvas.replaceWith(img);button.hidden=true;button.style.display='none'
+ const img=document.createElement('img');img.src='assets/studio/bench.webp';img.alt='Electronics prototyping bench';img.style.cssText='width:100%;mask-image:radial-gradient(ellipse,black 38%,transparent 73%)';canvas.replaceWith(img)
 }
 if(draw){
- let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,time=0,last=0,frame
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let visible=false,time=0,last=0,frame=0
  function paint(now){frame=0;if(!visible)return
- if(!paused)time+=Math.min(.06,(now-last)/1000)
- last=now;draw(time);if(!paused)frame=requestAnimationFrame(paint)}
- function update(){button.textContent=paused?'Play animation':'Pause animation';if(!frame)frame=requestAnimationFrame(paint)}
- button.onclick=()=>{paused=!paused;update()}
+ if(!reduced)time+=Math.min(.06,(now-last)/1000)
+ last=now;draw(time);if(!reduced)frame=requestAnimationFrame(paint)}
+ function update(){if(reduced){draw(time);return}if(visible&&!frame)frame=requestAnimationFrame(paint)}
  new ResizeObserver(update).observe(canvas)
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(canvas)
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)update();else if(frame){cancelAnimationFrame(frame);frame=0}}).observe(canvas)
 }

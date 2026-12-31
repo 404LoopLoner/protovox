@@ -1096,7 +1096,6 @@ body{background-image:radial-gradient(ellipse at 76% 6%,rgba(0,151,220,.14),tran
 .workshop-combined-form .workshop-form-card{min-width:0}
 .workshop-combined-form .workshop-submit{display:flex;width:min(100%,760px);min-height:54px;margin:22px auto 0;justify-content:center}
 @media(max-width:760px){.workshop-combined-form .workshop-form-grid{grid-template-columns:1fr}.workshop-combined-form .workshop-submit{width:100%;margin-top:16px}}
-
 /* ProtoVox ticker contrast enhancement */
 .ticker .ticker-track{color:#9bdff0!important;text-shadow:0 0 8px rgba(70,210,255,.18)}
 .ticker .ticker-track b{color:#55eaff!important;text-shadow:0 0 10px rgba(65,220,255,.55)}
