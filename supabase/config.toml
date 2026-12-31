@@ -1,0 +1,4 @@
+project_id = "lcjpobeegjfnantyuzgq"
+
+[functions.pay]
+verify_jwt = true
